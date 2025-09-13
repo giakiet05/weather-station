@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Weather Station</title>
+</head>
+
+<body>
+    <h1>Weather Station</h1>
+    <p>🌡️ Temperature: <span id="temp">--</span> °C</p>
+    <p>💧 Humidity: <span id="hum">--</span> %</p>
+
+    <script>
+        const ws = new WebSocket(
+            `${window.location.protocol === "https:" ? "wss" : "ws"}://${window.location.host}/ws`
+        );
+
+        ws.onmessage = (event) => {
+            const data = JSON.parse(event.data);
+            document.getElementById("temp").innerText = data.temp ?? "N/A";
+            document.getElementById("hum").innerText = data.hum ?? "N/A";
+        };
+    </script>
+</body>
+
+</html>
